@@ -1,0 +1,53 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using System.Drawing
+
+<h3>Connect Four Game Settings</h3>
+
+<div>
+    <label>Player 1 Color:</label>
+    <input type="color" @bind="player1Hex" />
+</div>
+
+<div>
+    <label>Player 2 Color:</label>
+    <input type="color" @bind="player2Hex" />
+</div>
+
+<hr />
+
+<p>Player 1: @player1Hex</p>
+<p>Player 2: @player2Hex</p> 
+
+@if (ColorsMatch)
+{
+    <p class="text-danger">
+        Player colors should be different.
+    </p>
+}
+
+<div style="display:flex; gap:20px; margin-top:10px;">
+    <div>
+        Player 1
+        <div style="width:40px;height:40px;background:@player1Hex;border-radius:50%;"></div>
+    </div>
+
+    <div>
+        Player 2
+        <div style="width:40px;height:40px;background:@player2Hex;border-radius:50%;"></div>
+    </div>
+</div>
+
+<hr />
+
+<Board @rendermode="InteractiveServer" BoardColor="@ColorTranslator.FromHtml(boardHex)"
+       Player1Color="@ColorTranslator.FromHtml(player1Hex)" Player2Color="@ColorTranslator.FromHtml(player2Hex)" />
+
+@code {
+
+    private bool ColorsMatch =>
+    player1Hex.Equals(player2Hex, StringComparison.OrdinalIgnoreCase);
+    private string boardHex = "#FFFF00"; // yellow
+    private string player1Hex = "#FF0000"; // red
+    private string player2Hex = "#0000FF"; // blue
+}
